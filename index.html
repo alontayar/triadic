@@ -48,7 +48,7 @@ button:focus-visible{outline:3px solid #9c7828;outline-offset:-3px}
 #tog svg{display:block;width:22px;height:22px;margin:auto}
 #keys{--u:min(56px,7.6vw);direction:ltr;box-sizing:border-box;border:2px solid #fff5fb;background:#000;color:#fff5fb;padding:20px 19px 19px 24px;max-width:96vw;overflow:hidden;font:700 clamp(17px,2vw,22px)/1.2 Futurism,Arial,sans-serif}
 #keys::backdrop{background:#000a}
-#shut{position:absolute;top:8px;right:10px}#shut svg{width:20px;height:20px;display:block;margin:auto}
+#shut{position:absolute;z-index:1;top:8px;right:10px}#shut svg{width:20px;height:20px;display:block;margin:auto}
 #legend{position:relative;height:2.1em}#legend b{position:absolute;top:0}#legend .ch{left:0}#legend .nt{left:calc(var(--u)*5)}
 #legend b::before{content:"";display:inline-block;width:.7em;height:.7em;margin-right:.45em;background:var(--c)}
 #keys .ch{--c:#c4123c}#keys .nt{--c:#1d8a3a}
@@ -168,7 +168,7 @@ footer{margin-top:120px;font-size:17px;text-align:center}
 
   <h2><span class="he">היפוכים טריאדיים</span><span class="en">Triadic Inversions</span></h2>
   <h3><span class="he">האם ניתן לגרום למשולש מז׳ורי/מינורי מושלם לקבל יותר היפוכים מושלמים?</span><span class="en">Can a perfect major/minor triad be given more perfect inversions?</span></h3>
-  <p><span class="he">דרך להוסיף עוד שני היפוכים בהם עדיין מתקיים המבנה של המשולש מושלם היא <b>זיווג</b> בין המז׳ור למינור המקביל (Relative), והפיכתם לאקורד יחיד (מרובע בניגוד למשולש):</span><span class="en">One way to add two more inversions in which the structure of the perfect triad still holds is to <b>pair</b> the major with its relative minor, and turn them into a single chord (a square, as opposed to a triangle):</span></p>
+  <p><span class="he">דרך להוסיף עוד שני היפוכים בהם עדיין מתקיים המבנה של המשולש המושלם היא <b>זיווג</b> בין המז׳ור למינור המקביל (Relative), והפיכתם לאקורד יחיד (מרובע בניגוד למשולש):</span><span class="en">One way to add two more inversions in which the structure of the perfect triad still holds is to <b>pair</b> the major with its relative minor, and turn them into a single chord (a square, as opposed to a triangle):</span></p>
   <div class="fig" id="f3"></div>
   <div class="fig ex"><p><span class="he">דוגמאות של היפוכים בהם מבנה המשולש המז׳ורי/מינור נשמר:</span><span class="en">Examples of inversions in which the structure of the major/minor triad is kept:</span></p><div id="s1"></div><svg viewBox="0 0 40 46" data-al="נכון|Right"><path d="M3 34C8 46 14 42 20 28S32 8 38 3" fill="none" stroke="var(--ok)" stroke-width="3"/></svg></div>
   <div class="fig ex"><p><span class="he">ההיפוך היחידי בו מבנה המשולש המושלם נפגם (לא מתקיים מרווח קווינטה):</span><span class="en">The only inversion in which the structure of the perfect triad is damaged (there is no interval of a fifth):</span></p><div id="s2"></div><svg viewBox="0 0 40 46" data-al="לא נכון|Wrong"><path d="M5 6L34 42M37 4C26 14 14 26 8 40" fill="none" stroke="var(--no)" stroke-width="3"/></svg></div>
