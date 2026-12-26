@@ -27,6 +27,8 @@
 :root[lang=he] .en,:root[lang=en] .he{display:none}
 :root[lang=he] :is(#bar,#art){direction:rtl}:root[lang=en] :is(#bar,#art){direction:ltr}
 .lang .far,:root[data-abroad][lang=en] .lang .near{display:none}:root[data-abroad][lang=en] .lang .far{display:inline;opacity:1}
+#piano,#top{--bg:#fff5fb;--ink:#000} /* the piano and both bars are black in either mode */
+:root[data-mode=dark] #top{box-shadow:0 1px #fff5fb55}
 html,body{margin:0;background:var(--bg)}
 #piano{position:relative;height:100vh;height:100svh;overflow:hidden}
 .moon svg{width:22px;height:22px;display:block;margin:auto}
@@ -231,7 +233,7 @@ M9:"SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMQAAAAAAAAAAAAAA//tQAAAAAAAAAAAA
 {
 const $ = id => document.getElementById(id), cv = $('c'), g = cv.getContext('2d');
 const PINK = [255, 245, 251], BLACK = [0, 0, 0], ROOT = document.documentElement;
-let dark = false; const paper = () => dark ? BLACK : PINK, ink = () => dark ? PINK : BLACK, lift = c => dark ? c.map(v => Math.min(255, Math.round(v * 1.5))) : c;
+let dark = false; 
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- THEORY ----------
@@ -372,7 +374,7 @@ const mix2 = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
 
 function label(c, ctx2, x, y, w, h, text, alpha) {
   const f = Math.min(w * .19, h * .19, 44 * (w / (W / cols))), [rx, ry] = RIGHT[c.o], pad = f * .5;
-  ctx2.font = `700 ${f}px Futurism,Arial,sans-serif`; ctx2.fillStyle = `rgba(${paper().join(',')},${alpha})`;
+  ctx2.font = `700 ${f}px Futurism,Arial,sans-serif`; ctx2.fillStyle = `rgba(${PINK.join(',')},${alpha})`;
   ctx2.textAlign = rx ? 'right' : 'left'; ctx2.textBaseline = 'alphabetic';
   ctx2.fillText(text, rx ? x + w - pad : x + pad, ry ? y + h - pad : y + pad + f * .72);
 }
@@ -387,8 +389,8 @@ function frame() {
     let k = 0, col = first;
     if (c.tint) { col = c.tint.col; k = envAt(c.tint.id, now - c.tint.t0); if (k > 0) busy = true; k = 1 - (1 - k) ** 2; }
     else if (c.chord) { k = opened ? Math.max(0, 1 - (now - opened) / .8) : 1; if (opened && k) busy = true; }
-    g.fillStyle = rgb(mix(paper(), lift(col), k)); g.fillRect(x0, y0, w, h);
-    g.fillStyle = rgb(ink()); g.beginPath(); g.moveTo(x0, y0);
+    g.fillStyle = rgb(mix(PINK, col, k)); g.fillRect(x0, y0, w, h);
+    g.fillStyle = '#000'; g.beginPath(); g.moveTo(x0, y0);
     for (const p of c.p) g.lineTo(x0 + p[0] * w, y0 + p[1] * h);
     g.fill();
     const steady = !c.fold && !c.moves.length;
